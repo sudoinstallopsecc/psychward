@@ -1,0 +1,30 @@
+listen_addresses = ['127.0.0.1:53535']
+max_clients = 250
+ipv4_servers = true
+ipv6_servers = false
+# The native DNSCrypt protocol always performs its certificate bootstrap over
+# plain UDP, which Tor's SocksPort cannot relay (it only supports SOCKS5
+# CONNECT/TCP). Use DoH resolvers only, since DoH is plain HTTPS over TCP.
+dnscrypt_servers = false
+doh_servers = true
+require_dnssec = true
+require_nolog = true
+require_nofilter = true
+force_tcp = true
+proxy = 'socks5://127.0.0.1:19050'
+# Restrict candidates to a small curated set of DoH resolvers. Probing the
+# full public resolver list (hundreds of entries) through Tor is too slow to
+# be usable.
+server_names = ['doh.appliedprivacy.net', 'bortzmeyer', 'dns.digitale-gesellschaft.ch', 'dnscrypt.ca-ipv4-doh']
+# source for public resolvers
+[sources]
+  [sources.'public-resolvers']
+    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md']
+    cache_file = '/var/lib/psych-ward/dnscrypt/public-resolvers.md'
+    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+    refresh_delay = 72
+  [sources.'relays']
+    urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/relays.md']
+    cache_file = '/var/lib/psych-ward/dnscrypt/relays.md'
+    minisign_key = 'RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3'
+    refresh_delay = 72
