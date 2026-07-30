@@ -1,0 +1,43 @@
+[Unit]
+Description=Psych Ward Tor daemon
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=psychward
+Group=psychward
+RuntimeDirectory=psych-ward
+RuntimeDirectoryMode=0750
+StateDirectory=psych-ward/tor
+StateDirectoryMode=0700
+ExecStart=/usr/sbin/tor -f /usr/lib/psych-ward/config/torrc
+Restart=on-failure
+RestartSec=5
+UMask=0077
+CapabilityBoundingSet=
+LockPersonality=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectProc=invisible
+ProtectSystem=strict
+ProtectHostname=true
+ProtectClock=true
+RestrictRealtime=true
+DevicePolicy=closed
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/run/psych-ward /var/lib/psych-ward/tor
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
